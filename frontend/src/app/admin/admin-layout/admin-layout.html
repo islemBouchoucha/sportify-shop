@@ -1,0 +1,16 @@
+<div class="container admin">
+  <aside class="sidebar">
+    <h2>Administration</h2>
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Tableau de bord</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Produits</a>
+      <a routerLink="/admin/categories" routerLinkActive="active">Catégories</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">Commandes</a>
+      <a routerLink="/admin/users" routerLinkActive="active">Utilisateurs</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

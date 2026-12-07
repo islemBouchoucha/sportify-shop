@@ -1,0 +1,25 @@
+.pink { color: var(--pink); }
+h1 { font-size: 2.2rem; margin-bottom: 24px; }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius);
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 16px; text-align: left; white-space: nowrap; }
+th { color: var(--gray); font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid #2a2a2a; }
+tbody tr:not(:last-child) td { border-bottom: 1px solid #2a2a2a; }
+
+.role {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gray);
+  background: rgba(255, 255, 255, 0.08);
+  &.admin { color: var(--pink); background: rgba(255, 0, 128, 0.12); }
+}

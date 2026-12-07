@@ -1,0 +1,48 @@
+<h1>Gestion des <span class="pink">catégories</span></h1>
+
+<div class="card">
+  <h2>{{ editingId() === null ? 'Ajouter une catégorie' : 'Renommer la catégorie' }}</h2>
+
+  <div class="bar">
+    <input
+      type="text"
+      placeholder="Nom de la catégorie"
+      [formControl]="name"
+      (keyup.enter)="submit()"
+    />
+    <button type="button" class="btn small" (click)="submit()">
+      {{ editingId() === null ? 'Ajouter' : 'Enregistrer' }}
+    </button>
+    @if (editingId() !== null) {
+      <button type="button" class="ghost" (click)="cancel()">Annuler</button>
+    }
+  </div>
+
+  @if (error()) { <p class="alert">{{ error() }}</p> }
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nom</th><th>Produits</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (c of categoryService.all(); track c.id) {
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ categoryService.countProducts(c.name) }}</td>
+          <td class="row-actions">
+            <button class="link" (click)="edit(c)">Renommer</button>
+            <button
+              class="link danger"
+              (click)="remove(c)"
+              [disabled]="categoryService.countProducts(c.name) > 0"
+              [title]="categoryService.countProducts(c.name) > 0 ? 'Contient encore des produits' : ''"
+            >Supprimer</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

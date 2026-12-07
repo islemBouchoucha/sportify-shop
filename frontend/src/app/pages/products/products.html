@@ -1,0 +1,48 @@
+<section class="container section">
+  <h1>Nos <span class="pink">produits</span></h1>
+
+  <div class="toolbar">
+    <input
+      #box
+      type="text"
+      placeholder="Rechercher un produit..."
+      [value]="search()"
+      (input)="search.set(box.value)"
+    />
+    <div class="filters">
+      @for (c of categories; track c) {
+        <button
+          class="chip"
+          [class.active]="selectedCategory() === c"
+          (click)="selectedCategory.set(c)"
+        >
+          {{ c }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <p class="count">{{ filtered().length }} produit(s)</p>
+
+  @if (filtered().length === 0) {
+    <p class="empty">Aucun produit trouvé.</p>
+  }
+
+  <div class="grid">
+    @for (p of filtered(); track p.id) {
+      <article class="card">
+        <div class="card-img">{{ p.name.charAt(0) }}</div>
+        <div class="card-body">
+          <span class="tag">{{ p.category }}</span>
+          <h3>{{ p.name }}</h3>
+          <p class="price">{{ p.price.toFixed(2) }} TND</p>
+          @if (p.stock === 0) {
+            <p class="out">Rupture de stock</p>
+          } @else {
+            <a [routerLink]="['/products', p.id]" class="btn small">Détails</a>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
