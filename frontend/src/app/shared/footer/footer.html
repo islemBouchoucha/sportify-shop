@@ -1,5 +1,33 @@
 <footer class="footer">
-  <div class="container">
+  <div class="container grid-footer">
+    <div class="about">
+      <p class="logo">Sportify <span class="pink">Shop</span></p>
+      <p class="muted">Tous les accessoires de sport pour t'entraîner comme un pro. Livraison rapide partout en Tunisie.</p>
+    </div>
+
+    <nav>
+      <h4>Boutique</h4>
+      <a routerLink="/products">Tous les produits</a>
+      <a [routerLink]="['/products']" [queryParams]="{ category: 'Fitness' }">Fitness</a>
+      <a [routerLink]="['/products']" [queryParams]="{ category: 'Running' }">Running</a>
+      <a [routerLink]="['/products']" [queryParams]="{ category: 'Boxe' }">Boxe</a>
+    </nav>
+
+    <nav>
+      <h4>Mon compte</h4>
+      <a routerLink="/login">Connexion</a>
+      <a routerLink="/register">Créer un compte</a>
+      <a routerLink="/cart">Panier</a>
+      <a routerLink="/orders">Mes commandes</a>
+    </nav>
+
+    <nav>
+      <h4>Aide</h4>
+      <a routerLink="/contact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="container bottom">
     <p>© {{ year }} <span class="pink">Sportify</span> Shop. Tous droits réservés.</p>
   </div>
 </footer>

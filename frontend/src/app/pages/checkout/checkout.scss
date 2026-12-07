@@ -14,7 +14,7 @@ h2 { font-size: 1.3rem; margin: 8px 0 20px; }
 
 form {
   background: var(--bg-card);
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
 }
@@ -33,7 +33,7 @@ form {
   input, textarea {
     padding: 12px 14px;
     background: var(--bg);
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--white);
     font-family: inherit;
@@ -64,7 +64,7 @@ form {
 
 .summary {
   background: var(--bg-card);
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--border);
   border-top: 3px solid var(--pink);
   border-radius: var(--radius);
   padding: 24px;
@@ -82,7 +82,7 @@ form {
     color: var(--white);
     font-size: 1.2rem;
     font-weight: 800;
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid var(--border);
     margin-top: 8px;
     padding-top: 14px;
   }
@@ -121,7 +121,7 @@ form {
   max-width: 460px;
   margin: 0 auto 32px;
   background: var(--bg-card);
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 8px 20px;
 
@@ -131,7 +131,7 @@ form {
     gap: 16px;
     padding: 12px 0;
     color: var(--white);
-    &:not(:last-child) { border-bottom: 1px solid #2a2a2a; }
+    &:not(:last-child) { border-bottom: 1px solid var(--border); }
   }
 }
 .actions {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../../services/cart';
 import { AuthService } from '../../services/auth';
@@ -14,8 +14,14 @@ export class Navbar {
   auth = inject(AuthService);
   private router = inject(Router);
 
+  menuOpen = signal(false);
+
+  toggleMenu() { this.menuOpen.update(v => !v); }
+  closeMenu() { this.menuOpen.set(false); }
+
   logout() {
     this.auth.logout();
+    this.closeMenu();
     this.router.navigate(['/']);
   }
 }

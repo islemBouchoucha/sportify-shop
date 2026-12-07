@@ -1,0 +1,23 @@
+<h1>Les <span class="pink">utilisateurs</span></h1>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nom</th><th>Email</th><th>Rôle</th></tr>
+    </thead>
+    <tbody>
+      @for (user of users; track user.id) {
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.fullName }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="role" [class.admin]="user.role === 'ADMIN'">
+              {{ user.role === 'ADMIN' ? 'Administrateur' : 'Client' }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

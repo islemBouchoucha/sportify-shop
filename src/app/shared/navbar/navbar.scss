@@ -1,0 +1,59 @@
+.navbar {
+  background: var(--bg);
+  border-bottom: 2px solid var(--pink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.brand img {
+  height: 64px;
+  mix-blend-mode: lighten; // fond noir du logo se fond dans le menu
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+  a {
+    font-style: italic;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    &:hover, &.active { color: var(--pink); }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.small { padding: 8px 20px; }
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  background: var(--pink);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+.user {
+  color: var(--gray);
+  font-style: italic;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.user:hover { color: var(--pink); }

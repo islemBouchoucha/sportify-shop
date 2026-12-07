@@ -1,0 +1,136 @@
+<h1>Gestion des <span class="pink">commandes</span></h1>
+
+<div class="toolbar">
+  <input
+    type="search"
+    placeholder="Rechercher : n&deg;, client, t&eacute;l&eacute;phone, ville"
+    [value]="query()"
+    (input)="onSearch($event)"
+  />
+  <div class="chips">
+    <button type="button" class="chip" [class.active]="filter() === 'ALL'" (click)="setFilter('ALL')">
+      Toutes <b>{{ counts()['ALL'] }}</b>
+    </button>
+    @for (s of statuses; track s) {
+      <button type="button" class="chip" [class.active]="filter() === s" (click)="setFilter(s)">
+        <span class="dot" [class]="s"></span>
+        {{ statusLabel(s) }} <b>{{ counts()[s] }}</b>
+      </button>
+    }
+  </div>
+</div>
+
+@if (orderService.all().length === 0) {
+  <p class="empty">Aucune commande pour le moment.</p>
+} @else if (filtered().length === 0) {
+  <p class="empty">Aucune commande ne correspond &agrave; ta recherche.</p>
+} @else {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>N&deg;</th>
+          <th>Date</th>
+          <th>Client</th>
+          <th>Ville</th>
+          <th>Articles</th>
+          <th>Total</th>
+          <th>Statut</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of filtered(); track order.id) {
+          <tr (click)="open(order.id)" [class.current]="order.id === selectedId()">
+            <td><strong>{{ order.id }}</strong></td>
+            <td>{{ order.date | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ order.delivery.fullName }}</td>
+            <td>{{ order.delivery.city }}</td>
+            <td>{{ itemCount(order) }}</td>
+            <td>{{ order.total.toFixed(2) }} TND</td>
+            <td><span class="status" [class]="order.status">{{ statusLabel(order.status) }}</span></td>
+            <td class="more">D&eacute;tails &rarr;</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (selected(); as o) {
+  <div class="overlay" (click)="close()"></div>
+  <aside class="drawer" role="dialog" aria-label="D&eacute;tail de la commande">
+    <header class="drawer-head">
+      <div>
+        <h2>Commande <span class="pink">{{ o.id }}</span></h2>
+        <p class="date">{{ o.date | date: 'dd/MM/yyyy &#224; HH:mm' }}</p>
+      </div>
+      <button type="button" class="close" (click)="close()" aria-label="Fermer">&#10005;</button>
+    </header>
+
+    <div class="steps">
+      @for (s of statuses; track s; let i = $index) {
+        <div class="step" [class.done]="i <= stepIndex(o)">
+          <span class="bullet">{{ i + 1 }}</span>
+          <span class="label">{{ statusLabel(s) }}</span>
+        </div>
+      }
+    </div>
+
+    <section class="block">
+      <h3>Articles ({{ itemCount(o) }})</h3>
+      <ul class="lines">
+        @for (item of o.items; track item.product.id) {
+          <li>
+            <div class="thumb">{{ item.product.name.charAt(0) }}</div>
+            <div class="info">
+              <strong>{{ item.product.name }}</strong>
+              <span class="tag">{{ item.product.category }}</span>
+              <small>{{ item.quantity }} &times; {{ item.product.price.toFixed(2) }} TND</small>
+            </div>
+            <span class="line-total">{{ (item.product.price * item.quantity).toFixed(2) }} TND</span>
+          </li>
+        }
+      </ul>
+      <div class="total">
+        <span>Total &agrave; payer &agrave; la livraison</span>
+        <strong>{{ o.total.toFixed(2) }} TND</strong>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Livraison</h3>
+      <dl>
+        <dt>Nom</dt>
+        <dd>{{ o.delivery.fullName }}</dd>
+        <dt>T&eacute;l&eacute;phone</dt>
+        <dd><a [href]="'tel:' + o.delivery.phone">{{ o.delivery.phone }}</a></dd>
+        <dt>Adresse</dt>
+        <dd>{{ o.delivery.address }}</dd>
+        <dt>Ville</dt>
+        <dd>{{ o.delivery.postalCode }} {{ o.delivery.city }}</dd>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h3>Remarques du client</h3>
+      @if (o.delivery.notes) {
+        <p class="notes">{{ o.delivery.notes }}</p>
+      } @else {
+        <p class="muted">Aucune remarque.</p>
+      }
+    </section>
+
+    <section class="block actions">
+      <label for="status">Statut</label>
+      <select id="status" [class]="o.status" (change)="changeStatus(o.id, $event)">
+        @for (s of statuses; track s) {
+          <option [value]="s" [selected]="s === o.status">{{ statusLabel(s) }}</option>
+        }
+      </select>
+      @if (nextStatus(o)) {
+        <button type="button" class="btn small" (click)="advance(o)">{{ advanceLabel(o) }}</button>
+      }
+    </section>
+  </aside>
+}

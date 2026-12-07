@@ -1,35 +1,89 @@
 <section class="hero">
   <div class="container hero-inner">
-    <h1>Dépasse<br />tes <span class="pink">limites</span></h1>
-    <p>Tous les accessoires de sport pour t'entraîner comme un pro.</p>
-    <a routerLink="/products" class="btn">Voir les produits</a>
+    <div class="hero-text">
+      <span class="eyebrow">Nouvelle collection</span>
+      <h1>Dépasse<br />tes <span class="pink">limites</span></h1>
+      <p>Tous les accessoires de sport pour t'entraîner comme un pro.</p>
+      <div class="cta">
+        <a routerLink="/products" class="btn">Voir les produits →</a>
+        <a routerLink="/contact" class="btn ghost">Nous contacter</a>
+      </div>
+      <ul class="stats">
+        <li><strong>+500</strong><span>produits</span></li>
+        <li><strong>5</strong><span>sports</span></li>
+        <li><strong>24h</strong><span>expédition</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
+      <span class="word">GO</span>
+    </div>
   </div>
 </section>
 
+<section class="container perks">
+  @for (perk of perks; track perk.title) {
+    <div class="perk">
+      <span class="icon">{{ perk.icon }}</span>
+      <div>
+        <strong>{{ perk.title }}</strong>
+        <small>{{ perk.text }}</small>
+      </div>
+    </div>
+  }
+</section>
+
 <section class="container section">
-  <h2>Catégories</h2>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Explorer</span>
+      <h2>Par <span class="pink">sport</span></h2>
+    </div>
+  </div>
   <div class="categories">
-    @for (cat of categories; track cat) {
-      <a [routerLink]="['/products']" [queryParams]="{ category: cat }" class="category">
-        {{ cat }}
+    @for (cat of categories; track cat.name) {
+      <a [routerLink]="['/products']" [queryParams]="{ category: cat.name }" class="category">
+        <span class="emoji">{{ cat.icon }}</span>
+        <span class="label">{{ cat.name }}</span>
       </a>
     }
   </div>
 </section>
 
 <section class="container section">
-  <h2>Produits <span class="pink">vedettes</span></h2>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Sélection</span>
+      <h2>Produits <span class="pink">vedettes</span></h2>
+    </div>
+    <a routerLink="/products" class="more">Tout voir →</a>
+  </div>
   <div class="grid">
     @for (p of featured; track p.id) {
-      <article class="card">
-        <div class="card-img">{{ p.name.charAt(0) }}</div>
-        <div class="card-body">
+      <article class="product-card">
+        <a class="pc-img" [routerLink]="['/products', p.id]" [attr.aria-label]="p.name">
+          <span class="initial">{{ p.name.charAt(0) }}</span>
+        </a>
+        <div class="pc-body">
           <span class="tag">{{ p.category }}</span>
-          <h3>{{ p.name }}</h3>
-          <p class="price">{{ p.price.toFixed(2) }} TND</p>
-          <a [routerLink]="['/products', p.id]" class="btn small">Détails</a>
+          <h3><a [routerLink]="['/products', p.id]">{{ p.name }}</a></h3>
+          <div class="pc-foot">
+            <p class="price">{{ p.price.toFixed(2) }}<small>TND</small></p>
+            <a [routerLink]="['/products', p.id]" class="btn small">Détails</a>
+          </div>
         </div>
       </article>
     }
+  </div>
+</section>
+
+<section class="container banner-wrap">
+  <div class="banner">
+    <div>
+      <h2>Prêt à <span class="pink">t'équiper</span> ?</h2>
+      <p>Crée ton compte et suis tes commandes en un clin d'œil.</p>
+    </div>
+    <a routerLink="/register" class="btn">Créer un compte</a>
   </div>
 </section>

@@ -4,7 +4,7 @@ h2 { font-size: 1.2rem; margin-bottom: 18px; }
 
 .card {
   background: var(--bg-card);
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--border);
   border-top: 3px solid var(--pink);
   border-radius: var(--radius);
   padding: 24px;
@@ -27,7 +27,7 @@ h2 { font-size: 1.2rem; margin-bottom: 18px; }
   input, select, textarea {
     padding: 10px 12px;
     background: var(--bg);
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--white);
     font-family: inherit;
@@ -54,14 +54,14 @@ h2 { font-size: 1.2rem; margin-bottom: 18px; }
 .table-wrap {
   overflow-x: auto;
   background: var(--bg-card);
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 14px 16px; text-align: left; white-space: nowrap; }
-th { color: var(--gray); font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid #2a2a2a; }
-tbody tr:not(:last-child) td { border-bottom: 1px solid #2a2a2a; }
+th { color: var(--gray); font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+tbody tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
 
 .stock {
   font-weight: 700;

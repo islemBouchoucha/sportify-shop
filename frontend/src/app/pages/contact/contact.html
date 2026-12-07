@@ -1,1 +1,51 @@
-<p>contact works!</p>
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">On t'écoute</span>
+      <h1>Nous <span class="pink">contacter</span></h1>
+    </div>
+  </div>
+
+  <div class="layout">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="card">
+      @if (sent()) {
+        <p class="success">✓ Merci ! Ton message a bien été envoyé.</p>
+      }
+
+      <div class="field">
+        <label for="name">Nom</label>
+        <input id="name" type="text" formControlName="name" [class.error]="invalid('name')" />
+        @if (invalid('name')) { <small>Entre ton nom.</small> }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" [class.error]="invalid('email')" />
+        @if (invalid('email')) { <small>Entre un email valide.</small> }
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" formControlName="message" [class.error]="invalid('message')"></textarea>
+        @if (invalid('message')) { <small>10 caractères minimum.</small> }
+      </div>
+
+      <button type="submit" class="btn">Envoyer le message</button>
+    </form>
+
+    <aside class="info">
+      <div class="card item">
+        <span class="icon">📍</span>
+        <div><strong>Boutique</strong><p>Tunisie</p></div>
+      </div>
+      <div class="card item">
+        <span class="icon">🕘</span>
+        <div><strong>Horaires</strong><p>Lun – Sam : 9h – 19h</p></div>
+      </div>
+      <div class="card item">
+        <span class="icon">💬</span>
+        <div><strong>Assistant Sportify</strong><p>Pose ta question via la bulle en bas à droite.</p></div>
+      </div>
+    </aside>
+  </div>
+</section>

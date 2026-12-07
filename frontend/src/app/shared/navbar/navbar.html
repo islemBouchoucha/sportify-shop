@@ -1,35 +1,45 @@
 <header class="navbar">
   <div class="container nav-inner">
-    <a routerLink="/" class="brand">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
       <img src="/images/logo.jpg" alt="Sportify Shop" />
     </a>
 
-    <nav class="links">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
-      <a routerLink="/products" routerLinkActive="active">Produits</a>
-      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    <nav class="links" [class.open]="menuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Accueil</a>
+      <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">Produits</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
       @if (auth.isLoggedIn()) {
-        <a routerLink="/orders" routerLinkActive="active">Mes commandes</a>
+        <a routerLink="/orders" routerLinkActive="active" (click)="closeMenu()">Mes commandes</a>
       }
       @if (auth.isAdmin()) {
-        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        <a routerLink="/admin" routerLinkActive="active" (click)="closeMenu()">Admin</a>
       }
     </nav>
 
     <div class="actions">
-      <a routerLink="/cart" class="icon-link">
-        Panier
+      <a routerLink="/cart" class="cart-link" aria-label="Panier" (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" />
+          <path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6" />
+        </svg>
         @if (cart.count() > 0) {
           <span class="badge">{{ cart.count() }}</span>
         }
       </a>
 
       @if (auth.currentUser(); as user) {
-        <a routerLink="/profile" class="user">{{ user.fullName }}</a>
-        <button class="btn small" (click)="logout()">Déconnexion</button>
+        <a routerLink="/profile" class="user" (click)="closeMenu()">
+          <span class="avatar">{{ user.fullName.charAt(0) }}</span>
+          <span class="name">{{ user.fullName }}</span>
+        </a>
+        <button class="btn small ghost" (click)="logout()">Déconnexion</button>
       } @else {
         <a routerLink="/login" class="btn small">Connexion</a>
       }
+
+      <button class="burger" type="button" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>

@@ -1,0 +1,101 @@
+<section class="container section">
+  @if (confirmed()) {
+    <div class="confirmation">
+      <div class="check">✓</div>
+      <h1>Commande <span class="pink">confirmée</span></h1>
+      <p class="number">Numéro de commande : <strong>{{ orderNumber() }}</strong></p>
+      <p class="msg">
+        Merci {{ form.value.fullName }}. Tu paieras
+        <strong>{{ orderTotal().toFixed(2) }} TND</strong> à la livraison.
+      </p>
+
+      <ul class="recap">
+        @for (item of orderItems(); track item.product.id) {
+          <li>
+            <span>{{ item.quantity }} × {{ item.product.name }}</span>
+            <span>{{ (item.product.price * item.quantity).toFixed(2) }} TND</span>
+          </li>
+        }
+      </ul>
+
+      <div class="actions">
+        @if (auth.isLoggedIn()) {
+          <a routerLink="/orders" class="btn">Voir mes commandes</a>
+        }
+        <a routerLink="/products" class="btn">Continuer mes achats</a>
+      </div>
+    </div>
+  } @else if (cart.items().length === 0) {
+    <div class="empty">
+      <h1>Panier <span class="pink">vide</span></h1>
+      <p>Ajoute des produits avant de passer commande.</p>
+      <a routerLink="/products" class="btn">Voir les produits</a>
+    </div>
+  } @else {
+    <h1>Finaliser la <span class="pink">commande</span></h1>
+
+    <div class="layout">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <h2>Livraison</h2>
+
+        <div class="field">
+          <label for="fullName">Nom complet</label>
+          <input id="fullName" type="text" formControlName="fullName" [class.error]="invalid('fullName')" />
+          @if (invalid('fullName')) { <small>Entre ton nom complet (3 caractères minimum).</small> }
+        </div>
+
+        <div class="field">
+          <label for="phone">Téléphone</label>
+          <input id="phone" type="tel" formControlName="phone" [class.error]="invalid('phone')" />
+          @if (invalid('phone')) { <small>Numéro invalide (8 à 15 chiffres).</small> }
+        </div>
+
+        <div class="field">
+          <label for="address">Adresse</label>
+          <input id="address" type="text" formControlName="address" [class.error]="invalid('address')" />
+          @if (invalid('address')) { <small>Entre une adresse valide.</small> }
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="city">Ville</label>
+            <input id="city" type="text" formControlName="city" [class.error]="invalid('city')" />
+            @if (invalid('city')) { <small>La ville est obligatoire.</small> }
+          </div>
+
+          <div class="field">
+            <label for="postalCode">Code postal</label>
+            <input id="postalCode" type="text" formControlName="postalCode" [class.error]="invalid('postalCode')" />
+            @if (invalid('postalCode')) { <small>4 chiffres.</small> }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Remarques (facultatif)</label>
+          <textarea id="notes" rows="3" formControlName="notes"></textarea>
+        </div>
+
+        <h2>Paiement</h2>
+        <p class="payment">Paiement à la livraison (espèces).</p>
+
+        @if (error()) { <p style="color:#ef4444;margin-bottom:16px">{{ error() }}</p> }
+        <button type="submit" class="btn full">Confirmer la commande</button>
+      </form>
+
+      <aside class="summary">
+        <h2>Ton panier</h2>
+        @for (item of cart.items(); track item.product.id) {
+          <div class="line">
+            <span>{{ item.quantity }} × {{ item.product.name }}</span>
+            <span>{{ (item.product.price * item.quantity).toFixed(2) }}</span>
+          </div>
+        }
+        <div class="line total">
+          <span>Total</span>
+          <span>{{ cart.total().toFixed(2) }} TND</span>
+        </div>
+        <a routerLink="/cart" class="edit">Modifier le panier</a>
+      </aside>
+    </div>
+  }
+</section>

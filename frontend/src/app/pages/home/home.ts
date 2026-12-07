@@ -8,7 +8,20 @@ import { RouterLink } from '@angular/router';
   styleUrl: './home.scss'
 })
 export class Home {
-  categories = ['Fitness', 'Running', 'Football', 'Natation', 'Boxe'];
+  categories = [
+    { name: 'Fitness', icon: '🏋️' },
+    { name: 'Running', icon: '🏃' },
+    { name: 'Football', icon: '⚽' },
+    { name: 'Natation', icon: '🏊' },
+    { name: 'Boxe', icon: '🥊' }
+  ];
+
+  perks = [
+    { icon: '🚚', title: 'Livraison rapide', text: 'Partout en Tunisie' },
+    { icon: '🔒', title: 'Paiement sécurisé', text: 'Tes données protégées' },
+    { icon: '↩️', title: 'Retours faciles', text: 'Satisfait ou remboursé' },
+    { icon: '💬', title: 'Assistant 24/7', text: 'Un conseil ? Demande-lui' }
+  ];
 
   featured = [
     { id: 1, name: 'Gants de boxe Pro', price: 89.9, category: 'Boxe' },

@@ -1,0 +1,30 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Con<span class="pink">nexion</span></h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (error()) {
+        <p class="alert">{{ error() }}</p>
+      }
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" [class.error]="invalid('email')" />
+        @if (invalid('email')) { <small>Entre un email valide.</small> }
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" formControlName="password" [class.error]="invalid('password')" />
+        @if (invalid('password')) { <small>Le mot de passe est obligatoire.</small> }
+      </div>
+
+      <button type="submit" class="btn full">Se connecter</button>
+    </form>
+
+    <p class="switch">
+      Pas encore de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </p>
+  </div>
+</section>

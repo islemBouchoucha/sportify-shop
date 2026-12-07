@@ -35,7 +35,7 @@ public class ChatbotService {
         "articles", "montre", "moi", "donne", "propose", "conseille", "quelque", "chose", "truc", "prix",
         "tnd", "dt", "dinar", "dinars", "budget", "max", "maximum", "jusqua", "sous", "bon", "marche",
         "economique", "premium", "gamme", "haut", "voir", "ai", "as", "nous", "elle", "ce", "cet", "cette",
-        "ces", "par", "comme", "tres", "bien", "disponible", "disponibles", "stock", "acheter", "achat"
+        "ces", "par", "comme", "tres", "bien", "disponible", "disponibles", "stock", "acheter", "achat", "sport", "sports", "faire", "offrir", "peux", "peut", "pouvoir", "pratiquer", "avoir"
     );
 
     private static final Pattern MAX_PRICE_1 =

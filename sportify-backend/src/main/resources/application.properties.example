@@ -5,3 +5,6 @@ spring.datasource.username=postgres
 spring.datasource.password=VOTRE_MOT_DE_PASSE
 spring.jpa.hibernate.ddl-auto=update
 app.jwt.secret=UNE_LONGUE_CLE_ALEATOIRE_D_AU_MOINS_32_CARACTERES
+app.ollama.enabled=true
+app.ollama.url=http://localhost:11434
+app.ollama.model=qwen2.5:7b

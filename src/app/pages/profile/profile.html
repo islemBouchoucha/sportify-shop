@@ -1,0 +1,65 @@
+<section class="container section">
+  @if (auth.currentUser(); as user) {
+    <h1>Mon <span class="pink">profil</span></h1>
+
+    <div class="grid">
+      <form [formGroup]="infoForm" (ngSubmit)="saveInfo()" novalidate class="card">
+        <h2>Mes informations</h2>
+
+        @if (infoMessage()) { <p class="success">{{ infoMessage() }}</p> }
+        @if (infoError()) { <p class="alert">{{ infoError() }}</p> }
+
+        <div class="field">
+          <label for="fullName">Nom complet</label>
+          <input id="fullName" type="text" formControlName="fullName" [class.error]="invalidInfo('fullName')" />
+          @if (invalidInfo('fullName')) { <small>3 caractères minimum.</small> }
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" [class.error]="invalidInfo('email')" />
+          @if (invalidInfo('email')) { <small>Entre un email valide.</small> }
+        </div>
+
+        <p class="role">Rôle : <strong>{{ user.role === 'ADMIN' ? 'Administrateur' : 'Client' }}</strong></p>
+
+        <button type="submit" class="btn full">Enregistrer</button>
+      </form>
+
+      <form [formGroup]="passForm" (ngSubmit)="savePassword()" novalidate class="card">
+        <h2>Mot de passe</h2>
+
+        @if (passMessage()) { <p class="success">{{ passMessage() }}</p> }
+        @if (passError()) { <p class="alert">{{ passError() }}</p> }
+
+        <div class="field">
+          <label for="current">Mot de passe actuel</label>
+          <input id="current" type="password" formControlName="current" [class.error]="invalidPass('current')" />
+          @if (invalidPass('current')) { <small>Obligatoire.</small> }
+        </div>
+
+        <div class="field">
+          <label for="password">Nouveau mot de passe</label>
+          <input id="password" type="password" formControlName="password" [class.error]="invalidPass('password')" />
+          @if (invalidPass('password')) { <small>6 caractères minimum.</small> }
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirmer le nouveau mot de passe</label>
+          <input id="confirm" type="password" formControlName="confirm" [class.error]="invalidPass('confirm') || mismatch()" />
+          @if (mismatch()) { <small>Les mots de passe ne sont pas identiques.</small> }
+        </div>
+
+        <button type="submit" class="btn full">Changer le mot de passe</button>
+      </form>
+    </div>
+
+    <a routerLink="/orders" class="link-orders">Voir mes commandes →</a>
+  } @else {
+    <div class="empty">
+      <h1>Connexion <span class="pink">requise</span></h1>
+      <p>Connecte-toi pour voir ton profil.</p>
+      <a routerLink="/login" class="btn">Se connecter</a>
+    </div>
+  }
+</section>

@@ -1,0 +1,77 @@
+<h1>Gestion des <span class="pink">produits</span></h1>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2>{{ editingId() === null ? 'Ajouter un produit' : 'Modifier le produit' }}</h2>
+
+  <div class="grid">
+    <div class="field">
+      <label for="name">Nom</label>
+      <input id="name" type="text" formControlName="name" [class.error]="invalid('name')" />
+      @if (invalid('name')) { <small>Le nom est obligatoire.</small> }
+    </div>
+
+    <div class="field">
+      <label for="category">Catégorie</label>
+      <select id="category" formControlName="category" [class.error]="invalid('category')">
+        <option value="" disabled>Choisir...</option>
+        @for (c of categoryService.all(); track c.id) {
+          <option [value]="c.name">{{ c.name }}</option>
+        }
+      </select>
+      @if (invalid('category')) { <small>Choisis une catégorie.</small> }
+    </div>
+
+    <div class="field">
+      <label for="price">Prix (TND)</label>
+      <input id="price" type="number" step="0.01" formControlName="price" [class.error]="invalid('price')" />
+      @if (invalid('price')) { <small>Prix supérieur à 0.</small> }
+    </div>
+
+    <div class="field">
+      <label for="stock">Stock</label>
+      <input id="stock" type="number" step="1" formControlName="stock" [class.error]="invalid('stock')" />
+      @if (invalid('stock')) { <small>Nombre entier, 0 ou plus.</small> }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" rows="2" formControlName="description"></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn small">
+      {{ editingId() === null ? 'Ajouter' : 'Enregistrer' }}
+    </button>
+    @if (editingId() !== null) {
+      <button type="button" class="ghost" (click)="reset()">Annuler</button>
+    }
+  </div>
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (p of productService.all(); track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.price.toFixed(2) }} TND</td>
+          <td>
+            <span class="stock" [class.out]="p.stock === 0">
+              {{ p.stock === 0 ? 'Rupture' : p.stock }}
+            </span>
+          </td>
+          <td class="row-actions">
+            <button class="link" (click)="edit(p)">Modifier</button>
+            <button class="link danger" (click)="remove(p)">Supprimer</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

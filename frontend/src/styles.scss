@@ -1,103 +1,373 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================
+   Sportify Shop — design system global
+   ========================================================== */
 :root {
-  --bg: #0a0a0a;
-  --bg-card: #161616;
+  --bg: #09090d;
+  --bg-elev: #101016;
+  --bg-card: #14141b;
+  --bg-hover: #1b1b25;
+  --border: #25252f;
+  --border-strong: #363644;
+
   --pink: #ff0080;
-  --pink-dark: #cc0066;
+  --pink-dark: #d4006b;
+  --pink-soft: rgba(255, 0, 128, 0.12);
+  --gradient: linear-gradient(135deg, #ff0080 0%, #ff4d6d 100%);
+
   --white: #ffffff;
-  --gray: #a0a0a0;
-  --radius: 10px;
+  --text: #f4f4f8;
+  --gray: #9a9aab;
+  --success: #4ade80;
+  --danger: #ef4444;
+
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --glow: 0 8px 28px rgba(255, 0, 128, 0.35);
+
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Exo 2', sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(255, 0, 128, 0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+::selection { background: var(--pink); color: var(--white); }
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pink); }
 
 h1, h2, h3 {
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
 }
 
-.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.pink { color: var(--pink); }
 
+/* ---------- Boutons ---------- */
 .btn {
-  display: inline-block;
-  background: var(--pink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gradient);
   color: var(--white);
-  border: none;
-  padding: 12px 28px;
-  font-family: inherit;
+  border: 1px solid transparent;
+  padding: 13px 28px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-style: italic;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background 0.2s;
-  &:hover { background: var(--pink-dark); }
-}
-.pink { color: var(--pink); }
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s, border-color 0.18s;
 
+  &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--glow); }
+  &:active:not(:disabled) { transform: translateY(0); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  &.small { padding: 8px 18px; font-size: 0.95rem; }
+  &.full { width: 100%; }
+
+  &.ghost {
+    background: transparent;
+    border-color: var(--border-strong);
+    color: var(--text);
+    &:hover:not(:disabled) { border-color: var(--pink); color: var(--pink); box-shadow: none; }
+  }
+}
+
+/* ---------- Titres de section ---------- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+
+  h1, h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--pink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .more { color: var(--gray); font-weight: 600; &:hover { color: var(--pink); } }
+}
+
+/* ---------- Tag / badges ---------- */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--pink-soft);
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  border-radius: 999px;
+  color: var(--pink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Grille + carte produit (partagées) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 0, 128, 0.55);
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 0, 128, 0.15);
+
+    .pc-img .initial { transform: scale(1.12) rotate(-3deg); }
+  }
+
+  .pc-img {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    background:
+      radial-gradient(circle at 70% 20%, rgba(255, 0, 128, 0.28), transparent 55%),
+      linear-gradient(135deg, #1f1f2b, #0d0d12);
+    overflow: hidden;
+
+    &::after { // bande diagonale décorative
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 62%, rgba(255, 255, 255, 0.04) 62%, rgba(255, 255, 255, 0.04) 74%, transparent 74%);
+    }
+
+    .initial {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 5.5rem;
+      font-style: italic;
+      font-weight: 900;
+      color: var(--pink);
+      text-shadow: 0 6px 30px rgba(255, 0, 128, 0.45);
+      transition: transform 0.3s;
+    }
+
+    .flag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      &.low { color: #f59e0b; }
+      &.out { color: var(--danger); }
+    }
+  }
+
+  &.sold-out .pc-img { filter: grayscale(0.8); opacity: 0.7; }
+
+  .pc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    padding: 18px;
+
+    h3 {
+      font-size: 1.3rem;
+      line-height: 1.1;
+      a:hover { color: var(--pink); }
+    }
+  }
+
+  .pc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .price {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 800;
+    small { font-size: 0.8rem; color: var(--gray); font-weight: 600; margin-left: 3px; }
+  }
+}
+
+/* ---------- Sélecteur de quantité ---------- */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  button {
+    width: 34px;
+    height: 34px;
+    background: var(--bg-hover);
+    border: none;
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    &:hover:not(:disabled) { background: var(--pink); }
+    &:disabled { color: #555; cursor: not-allowed; }
+  }
+  span { min-width: 36px; text-align: center; font-weight: 700; }
+}
+
+/* ---------- Formulaires ---------- */
+input, textarea, select {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--white);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder { color: #6b6b7b; }
+  &:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(255, 0, 128, 0.18);
+  }
+}
+
+/* ---------- Pages d'authentification ---------- */
 .auth-page {
   display: flex;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 70px 20px;
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   background: var(--bg-card);
-  border: 1px solid #2a2a2a;
-  border-top: 3px solid var(--pink);
-  border-radius: var(--radius);
-  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
 
-  h1 { font-size: 2rem; margin-bottom: 24px; text-align: center; }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--gradient);
+  }
+
+  h1 { font-size: 2.6rem; margin-bottom: 28px; text-align: center; }
 
   .field {
     display: flex;
     flex-direction: column;
     margin-bottom: 18px;
 
-    label { font-weight: 600; margin-bottom: 6px; }
-
-    input {
-      padding: 12px 14px;
-      background: var(--bg);
-      border: 1px solid #2a2a2a;
-      border-radius: var(--radius);
-      color: var(--white);
-      font-family: inherit;
-      font-size: 1rem;
-      &:focus { outline: none; border-color: var(--pink); }
-      &.error { border-color: #ef4444; }
+    label {
+      margin-bottom: 6px;
+      color: var(--gray);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    small { color: #ef4444; margin-top: 6px; }
+    input {
+      padding: 13px 15px;
+      &.error { border-color: var(--danger); }
+    }
+
+    small { color: var(--danger); margin-top: 6px; font-size: 0.85rem; }
   }
 
   .alert {
     padding: 12px 14px;
     margin-bottom: 18px;
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.5);
     border-radius: var(--radius);
-    color: #ef4444;
+    color: #fca5a5;
   }
 
-  .full { width: 100%; text-align: center; }
+  .full { width: 100%; margin-top: 6px; }
 
   .switch {
-    margin-top: 20px;
+    margin-top: 24px;
     text-align: center;
     color: var(--gray);
-    a { color: var(--pink); font-weight: 700; }
+    a { color: var(--pink); font-weight: 700; &:hover { text-decoration: underline; } }
   }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .auth-card { padding: 30px 22px; }
 }
