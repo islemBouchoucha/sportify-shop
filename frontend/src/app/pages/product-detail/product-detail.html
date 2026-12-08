@@ -35,19 +35,44 @@
 
           @if (added()) {
             <p class="success">
-              ✓ Ajouté au panier.
+              Ajouté au panier.
               <a routerLink="/cart">Voir le panier</a>
             </p>
           }
         }
 
         <ul class="perks">
-          <li>🚚 Livraison rapide</li>
-          <li>🔒 Paiement sécurisé</li>
-          <li>↩️ Retours faciles</li>
+          <li><app-icon name="truck" [size]="18" /> Livraison rapide</li>
+          <li><app-icon name="shield" [size]="18" /> Paiement sécurisé</li>
+          <li><app-icon name="refresh" [size]="18" /> Retours faciles</li>
         </ul>
       </div>
     </div>
+
+    @if (related().length > 0) {
+      <div class="related">
+        <div class="section-head">
+          <h2>Dans la même <span class="pink">catégorie</span></h2>
+        </div>
+        <div class="grid">
+          @for (r of related(); track r.id) {
+            <article class="product-card" [class.sold-out]="r.stock === 0">
+              <a class="pc-img" [routerLink]="['/products', r.id]" [attr.aria-label]="r.name">
+                <span class="initial">{{ r.name.charAt(0) }}</span>
+              </a>
+              <div class="pc-body">
+                <span class="tag">{{ r.category }}</span>
+                <h3><a [routerLink]="['/products', r.id]">{{ r.name }}</a></h3>
+                <div class="pc-foot">
+                  <p class="price">{{ r.price.toFixed(2) }}<small>TND</small></p>
+                  <a [routerLink]="['/products', r.id]" class="btn small">Voir</a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    }
   } @else {
     <div class="not-found">
       <h2>Produit introuvable</h2>

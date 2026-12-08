@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
+import { Icon } from '../../shared/icon/icon';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Icon],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',

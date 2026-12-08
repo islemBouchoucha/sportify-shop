@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-products',
-  imports: [RouterLink],
+  imports: [RouterLink, Icon],
   templateUrl: './products.html',
   styleUrl: './products.scss'
 })

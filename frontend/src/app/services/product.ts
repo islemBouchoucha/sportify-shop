@@ -8,7 +8,7 @@ import { AuthService } from './auth';
 export class ProductService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
-  private url = 'http://localhost:8085/api/products';
+  private url = '/api/products';
   private products = signal<Product[]>([]);
   readonly all = this.products.asReadonly();
 

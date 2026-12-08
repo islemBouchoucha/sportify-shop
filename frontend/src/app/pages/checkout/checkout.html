@@ -1,7 +1,7 @@
 <section class="container section">
   @if (confirmed()) {
     <div class="confirmation">
-      <div class="check">✓</div>
+      <div class="check"><app-icon name="check" [size]="34" /></div>
       <h1>Commande <span class="pink">confirmée</span></h1>
       <p class="number">Numéro de commande : <strong>{{ orderNumber() }}</strong></p>
       <p class="msg">

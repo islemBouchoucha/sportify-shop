@@ -32,7 +32,7 @@ const DEFAULT_SUGGESTIONS = [
 @Injectable({ providedIn: 'root' })
 export class ChatService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8085/api/chat';
+  private url = '/api/chat';
 
   messages = signal<ChatMessage[]>([
     {

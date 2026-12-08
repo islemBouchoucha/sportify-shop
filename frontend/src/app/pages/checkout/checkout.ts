@@ -1,13 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Icon } from '../../shared/icon/icon';
 import { CartService, CartItem } from '../../services/cart';
 import { AuthService } from '../../services/auth';
 import { OrderService } from '../../services/order';
 
 @Component({
   selector: 'app-checkout',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Icon],
   templateUrl: './checkout.html',
   styleUrl: './checkout.scss'
 })

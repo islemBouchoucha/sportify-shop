@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Icon } from '../../shared/icon/icon';
 import { CartService, CartItem } from '../../services/cart';
 
 @Component({
   selector: 'app-cart',
-  imports: [RouterLink],
+  imports: [RouterLink, Icon],
   templateUrl: './cart.html',
   styleUrl: './cart.scss'
 })

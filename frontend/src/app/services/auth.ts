@@ -13,7 +13,7 @@ const KEY = 'sportify.session';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8085/api';
+  private url = '/api';
   private token: string | null = null;
   private users = signal<User[]>([]);
 

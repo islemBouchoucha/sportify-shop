@@ -5,7 +5,7 @@
       <h1>Dépasse<br />tes <span class="pink">limites</span></h1>
       <p>Tous les accessoires de sport pour t'entraîner comme un pro.</p>
       <div class="cta">
-        <a routerLink="/products" class="btn">Voir les produits →</a>
+        <a routerLink="/products" class="btn">Voir les produits <app-icon name="arrow" [size]="18" /></a>
         <a routerLink="/contact" class="btn ghost">Nous contacter</a>
       </div>
       <ul class="stats">
@@ -14,6 +14,7 @@
         <li><strong>24h</strong><span>expédition</span></li>
       </ul>
     </div>
+
     <div class="hero-art" aria-hidden="true">
       <span class="ring r1"></span>
       <span class="ring r2"></span>
@@ -22,10 +23,21 @@
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    @for (n of marquee; track n) {
+      <span>{{ n }}<app-icon name="star" [size]="16" /></span>
+    }
+    @for (n of marquee; track n) {
+      <span>{{ n }}<app-icon name="star" [size]="16" /></span>
+    }
+  </div>
+</div>
+
 <section class="container perks">
   @for (perk of perks; track perk.title) {
     <div class="perk">
-      <span class="icon">{{ perk.icon }}</span>
+      <span class="icon"><app-icon [name]="perk.icon" [size]="24" /></span>
       <div>
         <strong>{{ perk.title }}</strong>
         <small>{{ perk.text }}</small>
@@ -37,15 +49,21 @@
 <section class="container section">
   <div class="section-head">
     <div>
-      <span class="eyebrow">Explorer</span>
+      <span class="eyebrow-plain">Explorer</span>
       <h2>Par <span class="pink">sport</span></h2>
     </div>
+    <a routerLink="/products" class="more">Tout le catalogue →</a>
   </div>
   <div class="categories">
-    @for (cat of categories; track cat.name) {
-      <a [routerLink]="['/products']" [queryParams]="{ category: cat.name }" class="category">
-        <span class="emoji">{{ cat.icon }}</span>
-        <span class="label">{{ cat.name }}</span>
+    @for (cat of categories; track cat.name; let i = $index) {
+      <a [routerLink]="['/products']" [queryParams]="{ category: cat.name }" class="category" [class.big]="i === 0">
+        <span class="bg-icon"><app-icon [name]="cat.icon" [size]="160" /></span>
+        <span class="emoji"><app-icon [name]="cat.icon" [size]="28" /></span>
+        <span class="txt">
+          <span class="label">{{ cat.name }}</span>
+          <small>{{ cat.text }}</small>
+        </span>
+        <span class="go">Découvrir <app-icon name="arrow" [size]="16" /></span>
       </a>
     }
   </div>
@@ -54,7 +72,7 @@
 <section class="container section">
   <div class="section-head">
     <div>
-      <span class="eyebrow">Sélection</span>
+      <span class="eyebrow-plain">Sélection</span>
       <h2>Produits <span class="pink">vedettes</span></h2>
     </div>
     <a routerLink="/products" class="more">Tout voir →</a>
@@ -73,6 +91,38 @@
             <a [routerLink]="['/products', p.id]" class="btn small">Détails</a>
           </div>
         </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="container section">
+  <div class="promos">
+    @for (pr of promos; track pr.category) {
+      <a class="promo" [routerLink]="['/products']" [queryParams]="{ category: pr.category }">
+        <span class="promo-icon"><app-icon [name]="pr.icon" [size]="220" /></span>
+        <span class="tag">{{ pr.category }}</span>
+        <h3>{{ pr.title }}</h3>
+        <p>{{ pr.text }}</p>
+        <span class="btn small">Voir la sélection <app-icon name="arrow" [size]="16" /></span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow-plain">Pourquoi nous</span>
+      <h2>Le choix des <span class="pink">sportifs</span></h2>
+    </div>
+  </div>
+  <div class="reasons">
+    @for (r of reasons; track r.n) {
+      <article class="reason">
+        <span class="num">{{ r.n }}</span>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.text }}</p>
       </article>
     }
   </div>

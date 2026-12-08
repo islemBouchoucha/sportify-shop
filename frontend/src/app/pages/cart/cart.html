@@ -29,7 +29,7 @@
 
             <p class="line-total">{{ (item.product.price * item.quantity).toFixed(2) }} TND</p>
 
-            <button class="remove" (click)="remove(item)" aria-label="Supprimer">✕</button>
+            <button class="remove" (click)="remove(item)" aria-label="Supprimer"><app-icon name="x" [size]="18" /></button>
           </article>
         }
 

@@ -11,7 +11,7 @@ export class OrderService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
   private products = inject(ProductService);
-  private url = 'http://localhost:8085/api/orders';
+  private url = '/api/orders';
   private orders = signal<Order[]>([]);
   readonly all = this.orders.asReadonly();
 

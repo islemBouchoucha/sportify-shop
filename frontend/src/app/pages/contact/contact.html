@@ -9,7 +9,7 @@
   <div class="layout">
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="card">
       @if (sent()) {
-        <p class="success">✓ Merci ! Ton message a bien été envoyé.</p>
+        <p class="success">Merci ! Ton message a bien été envoyé.</p>
       }
 
       <div class="field">
@@ -35,15 +35,15 @@
 
     <aside class="info">
       <div class="card item">
-        <span class="icon">📍</span>
+        <span class="icon"><app-icon name="pin" [size]="22" /></span>
         <div><strong>Boutique</strong><p>Tunisie</p></div>
       </div>
       <div class="card item">
-        <span class="icon">🕘</span>
+        <span class="icon"><app-icon name="clock" [size]="22" /></span>
         <div><strong>Horaires</strong><p>Lun – Sam : 9h – 19h</p></div>
       </div>
       <div class="card item">
-        <span class="icon">💬</span>
+        <span class="icon"><app-icon name="chat" [size]="22" /></span>
         <div><strong>Assistant Sportify</strong><p>Pose ta question via la bulle en bas à droite.</p></div>
       </div>
     </aside>

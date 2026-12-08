@@ -10,7 +10,7 @@ export class CategoryService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
   private products = inject(ProductService);
-  private url = 'http://localhost:8085/api/categories';
+  private url = '/api/categories';
   private categories = signal<Category[]>([]);
   readonly all = this.categories.asReadonly();
 

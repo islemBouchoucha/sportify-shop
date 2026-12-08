@@ -110,6 +110,10 @@
   list-style: none;
   color: var(--gray);
   font-size: 0.92rem;
+  li { display: inline-flex; align-items: center; gap: 8px; }
+  app-icon { color: var(--pink); }
 }
 
 .not-found { text-align: center; padding: 70px 0; h2 { margin-bottom: 24px; } }
+
+.related { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
